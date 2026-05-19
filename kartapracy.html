@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karta pracy – JavaScript setInterval()</title>
+
+<style>
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #f5f7fa;
+        margin: 0;
+        padding: 40px;
+        color: #222;
+        line-height: 1.6;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: auto;
+        background: white;
+        padding: 50px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        border-radius: 12px;
+    }
+
+    h1 {
+        text-align: center;
+        font-size: 36px;
+        margin-bottom: 10px;
+    }
+
+    h2 {
+        margin-top: 50px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #ddd;
+        color: #1f2937;
+    }
+
+    h3 {
+        margin-top: 25px;
+        color: #374151;
+    }
+
+    .subtitle {
+        text-align: center;
+        color: #666;
+        margin-bottom: 40px;
+    }
+
+    .note {
+        background: #eef6ff;
+        border-left: 5px solid #3b82f6;
+        padding: 15px;
+        margin: 20px 0;
+        border-radius: 6px;
+    }
+
+    ul {
+        padding-left: 22px;
+    }
+
+    .code-block {
+        background: #1e293b;
+        color: #e2e8f0;
+        padding: 18px;
+        border-radius: 10px;
+        overflow-x: auto;
+        margin: 20px 0;
+        user-select: none;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        cursor: not-allowed;
+    }
+
+    .code-block code {
+        font-family: Consolas, monospace;
+        font-size: 15px;
+        white-space: pre;
+        display: block;
+    }
+
+    .quiz {
+        background: #fafafa;
+        padding: 25px;
+        border-radius: 10px;
+        border: 1px solid #ddd;
+    }
+
+    .quiz li {
+        margin-bottom: 14px;
+    }
+
+    .project-list li {
+        margin-bottom: 10px;
+    }
+
+    .warning {
+        font-size: 14px;
+        color: #999;
+        text-align: right;
+        margin-top: 8px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>KARTA PRACY</h1>
+    <p class="subtitle">JavaScript – funkcja setInterval()</p>
+
+    <h2>Temat lekcji</h2>
+    <p>Cykliczne wykonywanie instrukcji w JavaScript z wykorzystaniem funkcji <strong>setInterval()</strong>.</p>
+
+    <h2>1. Wprowadzenie</h2>
+
+    <p>W programowaniu często istnieje potrzeba wykonywania określonych działań w regularnych odstępach czasu.</p>
+
+    <p>Przykładowe zastosowania:</p>
+
+    <ul>
+        <li>zegary cyfrowe,</li>
+        <li>liczniki czasu,</li>
+        <li>animacje,</li>
+        <li>efekty wizualne,</li>
+        <li>mini gry,</li>
+        <li>automatyczne odświeżanie danych.</li>
+    </ul>
+
+    <div class="code-block">
+<code>let timer = setInterval(funkcja, czas_w_ms);
+
+clearInterval(timer);</code>
+    </div>
+
+    <div class="note">
+        1000 ms = 1 sekunda
+    </div>
+
+    <h2>2. Przykład podstawowy – licznik czasu</h2>
+
+    <div class="code-block">
+<code>let licznik = 0;
+
+let timer = setInterval(function() {
+    licznik++;
+    console.log("Sekunda: " + licznik);
+
+    if (licznik == 5) {
+        clearInterval(timer);
+    }
+
+}, 1000);</code>
+    </div>
+
+    <h2>3. Animacja – poruszający się kwadrat</h2>
+
+    <h3>HTML</h3>
+
+    <div class="code-block">
+<code>&lt;div id="box"&gt;&lt;/div&gt;</code>
+    </div>
+
+    <h3>CSS</h3>
+
+    <div class="code-block">
+<code>#box {
+    width: 50px;
+    height: 50px;
+    background: red;
+    position: absolute;
+    left: 0px;
+    top: 100px;
+}</code>
+    </div>
+
+    <h3>JavaScript</h3>
+
+    <div class="code-block">
+<code>let pozycja = 0;
+
+let animacja = setInterval(function() {
+
+    pozycja += 10;
+
+    document.getElementById("box").style.left =
+        pozycja + "px";
+
+    if (pozycja >= 500) {
+        clearInterval(animacja);
+    }
+
+}, 50);</code>
+    </div>
+
+    <h2>4. Cyfrowy zegar</h2>
+
+    <div class="code-block">
+<code>&lt;h1 id="clock"&gt;&lt;/h1&gt;
+
+setInterval(function() {
+
+    let teraz = new Date();
+
+    let godzina = teraz.getHours();
+    let minuta = teraz.getMinutes();
+    let sekunda = teraz.getSeconds();
+
+    document.getElementById("clock").innerText =
+        godzina + ":" + minuta + ":" + sekunda;
+
+}, 1000);</code>
+    </div>
+
+    <h2>5. Losowa zmiana kolorów</h2>
+
+    <div class="code-block">
+<code>setInterval(function() {
+
+    let r = Math.floor(Math.random() * 256);
+    let g = Math.floor(Math.random() * 256);
+    let b = Math.floor(Math.random() * 256);
+
+    document.getElementById("panel").style.backgroundColor =
+        `rgb(${r}, ${g}, ${b})`;
+
+}, 1000);</code>
+    </div>
+
+    <h2>6. Symulator ładowania baterii</h2>
+
+    <div class="code-block">
+<code>let poziom = 0;
+
+let charge = setInterval(function() {
+
+    poziom += 10;
+
+    document.getElementById("battery").style.width =
+        poziom + "px";
+
+    if (poziom >= 300) {
+        clearInterval(charge);
+    }
+
+}, 500);</code>
+    </div>
+
+    <h2>7. Mini gra – uciekający przycisk</h2>
+
+    <div class="code-block">
+<code>setInterval(function() {
+
+    let x = Math.random() * 500;
+    let y = Math.random() * 300;
+
+    let btn = document.getElementById("btn");
+
+    btn.style.position = "absolute";
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+
+}, 800);</code>
+    </div>
+
+    <h2>8. Zadanie projektowe</h2>
+
+    <ul class="project-list">
+        <li>Licznik bomby z odliczaniem</li>
+        <li>Animacja samochodu</li>
+        <li>Ekran Matrix</li>
+        <li>Neonowy napis</li>
+        <li>Pokaz slajdów</li>
+        <li>Własny projekt</li>
+    </ul>
+
+    <h2>9. Pytania sprawdzające</h2>
+
+    <div class="quiz">
+        <ol>
+            <li>Do czego służy funkcja setInterval()?</li>
+            <li>W jakiej jednostce podajemy czas?</li>
+            <li>Jak zatrzymać działanie interwału?</li>
+            <li>Co robi operator <strong>++</strong>?</li>
+            <li>Dlaczego w animacji zastosowano <strong>position: absolute</strong>?</li>
+            <li>Jak zwiększyć szybkość animacji?</li>
+            <li>Do czego służy funkcja <strong>Math.random()</strong>?</li>
+            <li>Jak działa obiekt <strong>Date</strong>?</li>
+            <li>Podaj dwa praktyczne zastosowania funkcji setInterval().</li>
+        </ol>
+    </div>
+
+    <p class="warning">Kopiowanie bloków kodu zostało zablokowane.</p>
+
+</div>
+
+<script>
+document.querySelectorAll('.code-block').forEach(block => {
+
+    block.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+        alert('Kopiowanie kodu zostało zablokowane.');
+    });
+
+    block.addEventListener('copy', function(e) {
+        e.preventDefault();
+        alert('Kopiowanie kodu zostało zablokowane.');
+    });
+
+    block.addEventListener('cut', function(e) {
+        e.preventDefault();
+    });
+
+    block.addEventListener('dragstart', function(e) {
+        e.preventDefault();
+    });
+
+});
+
+document.addEventListener('keydown', function(e) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'c') {
+        const selection = window.getSelection();
+        if (selection && selection.anchorNode) {
+            const parent = selection.anchorNode.parentElement;
+            if (parent && parent.closest('.code-block')) {
+                e.preventDefault();
+                alert('Kopiowanie kodu zostało zablokowane.');
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>
